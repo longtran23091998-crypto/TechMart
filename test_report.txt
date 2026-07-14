@@ -1,0 +1,28 @@
+========================================================================
+                      TEST REPORT: TECHMART REFACTORING
+========================================================================
+Trạng thái: Hoàn thành Refactor (Tách hàm thành công theo SRP)
+Người thực hiện: Junior Developer
+
+------------------------------------------------------------------------
+KẾT QUẢ CHẠY THỬ NGHIỆM VỚI DỮ LIỆU MẪU (VAT = 10%)
+------------------------------------------------------------------------
+1. Khách hàng VIP (Giảm 20%):
+   - Tạm tính: 15,600,000 VNĐ
+   - Giảm giá: 3,120,000 VNĐ
+   - Thuế VAT: 1,248,000 VNĐ
+   - TỔNG THANH TOÁN: 13,728,000 VNĐ
+   => Đánh giá: Khớp 100% với logic hệ thống cũ.
+
+2. Khách hàng THƯỜNG (Giảm 0%):
+   - Tạm tính: 15,600,000 VNĐ
+   - Giảm giá: 0 VNĐ
+   - Thuế VAT: 1,560,000 VNĐ
+   - TỔNG THANH TOÁN: 17,160,000 VNĐ
+   => Đánh giá: Hoạt động đúng đặc tả yêu cầu.
+
+------------------------------------------------------------------------
+CHỨNG MINH TÍNH MODULE HÓA (MẠNH MẼ KHI THAY ĐỔI LOGIC)
+------------------------------------------------------------------------
+- Thử nghiệm: Thay đổi tỷ lệ thuế VAT từ 10% thành 8% trong hàm calculateTax().
+- Kết quả kiểm thử lại (Regression Test): Luồng tính giảm giá và tính tổng tiền hàng gốc hoàn toàn giữ nguyên, không bị sai lệch hay dính lỗi trượt tay như code cũ. Việc bảo trì tốn chưa đầy 5 giây.
